@@ -1,0 +1,16 @@
+# Secrets
+.env
+*.env.local
+
+# Backend
+backend/target/
+backend/.idea/
+*.iml
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Système
+.DS_Store
+.vscode/
