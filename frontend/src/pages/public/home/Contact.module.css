@@ -1,0 +1,161 @@
+.section {
+  padding-bottom: clamp(72px, 9vw, 104px);
+}
+
+.block {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(36px, 5vw, 64px);
+  padding: clamp(36px, 5.5vw, 76px);
+  border-radius: var(--radius-xl);
+  background: var(--hero-bg);
+  color: var(--hero-text);
+  transition: background-color 0.35s var(--ease);
+}
+
+.star {
+  position: absolute;
+  top: 26px;
+  right: 32px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lead {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--hero-muted);
+}
+
+.intro a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--hero-text);
+  font-weight: 600;
+}
+
+.mail {
+  font-size: 16px;
+  word-break: break-all;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  background: var(--input-bg);
+  color: #2e2a27;
+  font-family: var(--font-body);
+  font-size: 16px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.field textarea {
+  padding: 14px 16px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--hero-btn-bg);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--hero-btn-bg) 40%, transparent);
+}
+
+.field [aria-invalid='true'] {
+  border-color: #f6c9d3;
+  box-shadow: 0 0 0 3px rgba(246, 201, 211, 0.35);
+}
+
+.error {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--script);
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.submitRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 4px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--hero-muted);
+}
+
+@media (max-width: 900px) {
+  .block {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Le chat se pose sur le bord haut du bloc */
+.cat {
+  right: clamp(90px, 16%, 200px);
+}
+
+.section {
+  padding-top: 96px;
+}

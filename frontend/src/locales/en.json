@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "siteTitle": "Kanto Andrianaivosoa, full stack developer",
+    "projectsTitle": "Projects · Kanto Andrianaivosoa",
+    "notFoundTitle": "Page not found · Kanto Andrianaivosoa",
+    "description": "Portfolio of Kanto Andrianaivosoa, full stack developer in Antananarivo: web and mobile apps, data tools and Power Platform."
+  },
+  "nav": {
+    "main": "Main navigation",
+    "about": "About",
+    "projects": "Projects",
+    "experience": "Experience",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "langLabel": "Language",
+    "themeDark": "Switch to dark theme",
+    "themeLight": "Switch to light theme",
+    "skip": "Skip to content",
+    "home": "Home",
+    "backToTop": "Back to top"
+  },
+  "hero": {
+    "hello": "hello, welcome!",
+    "greeting": "Hi, I’m {{name}}",
+    "ctaProjects": "Explore my projects",
+    "ctaContact": "Get in touch",
+    "available": "Open to opportunities",
+    "photoAlt": "Portrait of {{name}}",
+    "photoNote": "that’s me!",
+    "ring": "open to opportunities · available now · "
+  },
+  "about": {
+    "title": "About",
+    "note": "a little about me"
+  },
+  "skills": {
+    "title": "My toolbox",
+    "categories": {
+      "BACKEND": "Backend",
+      "FRONTEND": "Frontend",
+      "MOBILE": "Mobile",
+      "DATA_BI": "Data & BI",
+      "POWER_PLATFORM": "Power Platform",
+      "TOOLS_DESIGN": "Tools & design"
+    },
+    "note": "what I use every day",
+    "intro": "The languages, frameworks and tools I build with, from the backend to dashboards."
+  },
+  "projects": {
+    "title": "Projects",
+    "note": "things I’ve built",
+    "seeAll": "See all projects",
+    "see": "View project",
+    "seeAria": "View the {{title}} project",
+    "featured": "Featured",
+    "count_one": "{{count}} project",
+    "count_other": "{{count}} projects",
+    "filterLabel": "Filter projects",
+    "filters": {
+      "ALL": "All",
+      "WEB": "Web",
+      "MOBILE": "Mobile",
+      "DATA": "Data & BI",
+      "POWER_PLATFORM": "Power Platform"
+    },
+    "pageNote": "everything I’ve built",
+    "pageIntro": "Web and mobile apps, data tools and Power Platform solutions, built during internships, in teams or at university.",
+    "empty": "No projects in this category yet.",
+    "showAll": "Show all projects",
+    "shotPending": "screenshot coming soon",
+    "ctaNote": "got a project in mind?",
+    "ctaTitle": "Let’s build it together",
+    "ctaButton": "Get in touch"
+  },
+  "project": {
+    "back": "Back to projects",
+    "code": "View the code",
+    "demo": "Watch the demo",
+    "facts": {
+      "role": "Role",
+      "period": "Period",
+      "context": "Context",
+      "status": "Status"
+    },
+    "contextTitle": "The context",
+    "contextNote": "where it started",
+    "featuresTitle": "What the app does",
+    "archTitle": "Architecture and technical choices",
+    "archNote": "under the hood",
+    "challengesTitle": "Challenges and solutions",
+    "challengesNote": "what I learned",
+    "challengeN": "challenge #{{n}}",
+    "galleryTitle": "Gallery",
+    "galleryNote": "in pictures",
+    "previous": "Previous project",
+    "next": "Next project",
+    "stack": "Technologies"
+  },
+  "experience": {
+    "title": "Experience",
+    "note": "my journey",
+    "current": "current",
+    "present": "present",
+    "educationTitle": "Education"
+  },
+  "contact": {
+    "note": "shall we work together?",
+    "title": "Write to me",
+    "intro": "An internship, a job or a project? I’d be glad to hear from you.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "honeypot": "Leave this field empty",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sent": "Message sent. I’ll get back to you soon.",
+    "error": "Sending failed. Try again, or email me directly.",
+    "cv": "Résumé (PDF)",
+    "errors": {
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email address.",
+      "message": "Write a message of at least 10 characters.",
+      "messageMax": "2,000 characters maximum."
+    }
+  },
+  "footer": {
+    "madeIn": "Made with care in Antananarivo",
+    "thanks": "thanks for stopping by!",
+    "navTitle": "On this site",
+    "findMe": "Find me",
+    "email": "Send me an email"
+  },
+  "notFound": {
+    "note": "oops",
+    "title": "This page doesn’t exist",
+    "text": "The link may be out of date, or the project was removed.",
+    "back": "Back to home",
+    "projects": "See projects"
+  },
+  "common": {
+    "loading": "Loading…",
+    "apiDown": "The content couldn’t be loaded. The server may be waking up: try again in a few seconds.",
+    "retry": "Try again"
+  },
+  "ribbon": {
+    "first": [
+      "web apps",
+      "mobile apps",
+      "data tools",
+      "Power Platform",
+      "Spring Boot",
+      "React",
+      "careful interfaces"
+    ],
+    "second": ["from schema to interface", "made with care", "curious", "rigorous", "always learning"]
+  }
+}

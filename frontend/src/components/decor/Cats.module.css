@@ -1,0 +1,169 @@
+/* ----- Chat qui regarde par-dessus un bord ----- */
+
+.peek {
+  position: absolute;
+  top: 0;
+  z-index: 4;
+  width: 120px;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Fenêtre au-dessus du bord : la tête y monte, le bas est coupé */
+.window {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 120px;
+  height: 84px;
+  overflow: hidden;
+}
+
+.head {
+  display: block;
+}
+
+.head svg {
+  display: block;
+}
+
+/* Clignement des yeux de temps en temps */
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+.eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.5s ease-in-out infinite;
+}
+
+/* Une oreille qui bouge un peu */
+@keyframes ear {
+  0%,
+  85%,
+  100% {
+    transform: rotate(0);
+  }
+  90% {
+    transform: rotate(-9deg);
+  }
+}
+
+.earLeft {
+  transform-box: fill-box;
+  transform-origin: 80% 100%;
+  animation: ear 6s ease-in-out 1s infinite;
+}
+
+.paws {
+  position: absolute;
+  left: 0;
+  top: -6px;
+  display: block;
+}
+
+.paws svg {
+  display: block;
+}
+
+/* ----- Traces de pattes ----- */
+
+.trail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 3.5vw, 40px);
+  height: 84px;
+}
+
+/* Une patte haute, une patte basse : on dirait une marche */
+.step {
+  display: inline-flex;
+  align-self: flex-start;
+  rotate: 75deg;
+}
+
+.step:nth-child(even) {
+  align-self: flex-end;
+  rotate: 105deg;
+}
+
+/* ----- Chat endormi ----- */
+
+.sleeping {
+  position: relative;
+  display: inline-block;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.02, 1.05);
+  }
+}
+
+.breathe {
+  display: block;
+  transform-origin: 50% 100%;
+  animation: breathe 3.2s ease-in-out infinite;
+}
+
+@keyframes tail {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+
+.tail {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: tail 3.2s ease-in-out infinite;
+}
+
+@keyframes zzz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(14px, -34px) scale(1.2);
+  }
+}
+
+.z1,
+.z2,
+.z3 {
+  position: absolute;
+  left: 34px;
+  top: 0;
+  font-size: 24px;
+  color: var(--accent-text);
+  animation: zzz 3s ease-out infinite;
+}
+
+.z2 {
+  animation-delay: 1s;
+}
+
+.z3 {
+  animation-delay: 2s;
+}

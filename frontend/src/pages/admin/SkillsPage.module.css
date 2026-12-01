@@ -1,0 +1,40 @@
+.cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.catOn {
+  background: #a84f6b;
+  border-color: #a84f6b;
+  color: #fff;
+  font-weight: 600;
+}
+
+.catCount {
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: var(--soft);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.catOn .catCount {
+  background: rgba(255, 255, 255, 0.25);
+  color: inherit;
+}

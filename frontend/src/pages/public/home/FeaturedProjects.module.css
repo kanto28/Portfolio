@@ -1,0 +1,75 @@
+.band {
+  /* Les autocollants des cartes ne doivent pas élargir la page sur téléphone */
+  overflow-x: clip;
+  background: var(--soft);
+  transition: background-color 0.35s var(--ease);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding-top: clamp(88px, 10vw, 120px);
+  padding-bottom: clamp(104px, 12vw, 150px);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.arrow {
+  transition: transform 0.3s var(--ease);
+}
+
+.all:hover .arrow {
+  transform: translateX(5px);
+}
+
+/* Trois polaroids, celui du milieu un peu plus bas : comme posés à la main */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 36px;
+  align-items: start;
+}
+
+.grid > :nth-child(3n + 2) {
+  margin-top: 48px;
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid > :nth-child(3n + 2) {
+    margin-top: 0;
+  }
+
+  .grid > :nth-child(2n) {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid > :nth-child(n) {
+    margin-top: 0;
+  }
+}

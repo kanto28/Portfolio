@@ -1,0 +1,84 @@
+.wrap {
+  position: relative;
+  display: grid;
+  margin-top: clamp(48px, 6vw, 72px);
+  padding: 22px 0;
+  overflow: hidden;
+}
+
+.ribbon {
+  grid-area: 1 / 1;
+  width: 104%;
+  margin-left: -2%;
+  overflow: hidden;
+  padding: 12px 0;
+}
+
+.pink {
+  z-index: 2;
+  background: var(--pink);
+  color: var(--on-pink);
+  transform: rotate(-2deg);
+  box-shadow: 0 12px 24px -16px rgba(var(--shadow), 0.5);
+}
+
+.cream {
+  background: var(--cream);
+  color: var(--text);
+  transform: rotate(1.6deg);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.reverse {
+  animation-direction: reverse;
+  animation-duration: 46s;
+}
+
+/* Au survol, le défilement s’arrête pour qu’on puisse lire */
+.wrap:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.row {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+  font-family: var(--font-title);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(20px, 2.2vw, 28px);
+  white-space: nowrap;
+}
+
+.cream .item {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 600;
+  font-size: clamp(24px, 2.4vw, 30px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

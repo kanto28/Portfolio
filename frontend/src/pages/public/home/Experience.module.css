@@ -1,0 +1,260 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 2fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  padding-top: var(--section-gap);
+  padding-bottom: var(--section-gap);
+}
+
+.side {
+  position: sticky;
+  top: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.flower {
+  margin-left: 6px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  min-width: 0;
+}
+
+/* ----- Frise ----- */
+
+.timeline {
+  margin: 0;
+  padding: clamp(18px, 3vw, 34px);
+  list-style: none;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.item {
+  display: flex;
+  gap: 20px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  transition: background-color 0.3s ease;
+}
+
+.item:hover {
+  background: rgba(244, 205, 213, 0.22);
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding-top: 4px;
+}
+
+.dotWrap {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.dot {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--pink);
+  border: 4px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--accent-text);
+  transition: transform 0.3s var(--ease-pop);
+}
+
+.item:hover .dot {
+  transform: scale(1.35);
+}
+
+@keyframes ring {
+  from {
+    box-shadow:
+      0 0 0 2px var(--accent-text),
+      0 0 0 2px rgba(168, 79, 107, 0.45);
+  }
+  to {
+    box-shadow:
+      0 0 0 2px var(--accent-text),
+      0 0 0 14px rgba(168, 79, 107, 0);
+  }
+}
+
+.dotLive {
+  animation: ring 1.8s ease-out infinite;
+}
+
+.line {
+  flex: 1 1 auto;
+  width: 2px;
+  margin-bottom: -32px;
+  background: var(--line);
+  transform-origin: top;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding-bottom: 12px;
+}
+
+.date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--soft);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--live);
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+.position {
+  font-size: clamp(21px, 2vw, 25px);
+}
+
+.org {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.place {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.desc {
+  max-width: 62ch;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--soft);
+  font-size: 13px;
+}
+
+/* ----- Formation ----- */
+
+.education {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.eduTitle {
+  font-size: clamp(26px, 2.6vw, 32px);
+}
+
+.eduList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--line);
+}
+
+.eduItem {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px 24px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1.5px solid var(--line);
+}
+
+.eduYears {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.eduDegree {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.eduSchool {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .section {
+    grid-template-columns: 1fr;
+  }
+
+  .side {
+    position: static;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 600px) {
+  .item {
+    gap: 14px;
+    padding: 12px 6px;
+  }
+
+  .eduItem {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,74 @@
+.intro {
+  margin-top: -12px;
+  color: var(--muted);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  height: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto auto;
+  column-gap: 14px;
+  row-gap: 2px;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    transform 0.25s var(--ease),
+    border-color 0.25s ease;
+}
+
+.tile:hover {
+  color: var(--text);
+  transform: translateY(-3px);
+  border-color: #a84f6b;
+}
+
+.tileIcon {
+  grid-row: span 3;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--pink);
+  color: var(--on-pink);
+}
+
+.tileLabel {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.tileValue {
+  font-family: var(--font-title);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tileDetail {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.notice {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fbe3d4;
+  color: #7a3d1b;
+  font-size: 14px;
+}

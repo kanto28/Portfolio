@@ -1,0 +1,197 @@
+/* Bande pleine largeur, couleur crème */
+.footer {
+  position: relative;
+  margin-top: 24px;
+  background: var(--cream);
+  overflow-x: clip;
+  transition: background-color 0.35s var(--ease);
+}
+
+/* Bord festonné : une rangée de demi-cercles crème posés sur le fond de page */
+.scallop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -15px;
+  height: 16px;
+  background: radial-gradient(circle at 15px 16px, var(--cream) 14.5px, transparent 15.5px) 0 0 / 30px 16px
+    repeat-x;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(56px, 7vw, 88px);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 36px;
+  font-variation-settings: 'SOFT' 100;
+  line-height: 1;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.thanks {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 26px;
+  color: var(--accent-text);
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+
+.cat {
+  transition: transform 0.5s var(--ease-pop);
+}
+
+.thanks:hover .cat {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.colTitle {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1.5px;
+  background-repeat: no-repeat;
+  background-position: 0 85%;
+  transition:
+    background-size 0.3s var(--ease),
+    color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--accent-text);
+  background-size: 100% 1.5px;
+}
+
+/* Très grande signature, coupée par le bas de la page */
+.wordmark {
+  height: clamp(70px, 12vw, 200px);
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-title);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(120px, 20vw, 320px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: color-mix(in srgb, var(--pink) 55%, var(--cream));
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+[data-theme='dark'] .wordmark {
+  color: color-mix(in srgb, var(--pink) 30%, var(--cream));
+}
+
+.wordText {
+  position: relative;
+  display: inline-block;
+  padding-right: 0.3em;
+}
+
+.wordSparkle {
+  position: absolute;
+  top: 0.14em;
+  right: 0.02em;
+  width: 0.17em;
+  height: 0.17em;
+}
+
+.wordPaw {
+  position: absolute;
+  top: 0.42em;
+  right: -0.04em;
+  width: 0.1em;
+  height: 0.1em;
+  rotate: 25deg;
+}
+
+.bottom {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: clamp(40px, 6vw, 64px);
+  padding: 18px 0 8px;
+  border-top: 1.5px solid color-mix(in srgb, var(--text) 14%, transparent);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.made {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 860px) {
+  .top {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .top {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,198 @@
+.frame,
+.depth {
+  height: 100%;
+}
+
+.card {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 14px 14px 22px;
+  background: var(--surface);
+  border-radius: 6px;
+  box-shadow: 0 14px 30px -18px rgba(var(--shadow), 0.45);
+  transform: rotate(var(--r));
+  transition:
+    transform 0.7s var(--ease),
+    box-shadow 0.7s var(--ease);
+  will-change: transform;
+}
+
+/* Bande de scotch */
+.tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  z-index: 2;
+  width: 96px;
+  height: 26px;
+  margin-left: -48px;
+  background: var(--tape);
+  transform: rotate(var(--tape-r));
+}
+
+/* Autocollant qui apparaît au survol */
+.sticker {
+  position: absolute;
+  top: -20px;
+  right: -16px;
+  z-index: 3;
+  opacity: 0;
+  transform: scale(0.6) rotate(-20deg);
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+/* Reflet lumineux */
+.shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 1.2s var(--ease);
+  pointer-events: none;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0 8px;
+}
+
+.badge {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--pink);
+  color: var(--on-pink);
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 140, 165, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(232, 140, 165, 0.35);
+  }
+}
+
+.badgeGlow {
+  animation: glow 2.6s ease-in-out infinite;
+}
+
+.title {
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+
+.desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack li {
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+/* Lien étiré : toute la carte est cliquable */
+.link {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.25s ease;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.card:hover .link {
+  text-decoration-color: currentColor;
+}
+
+.card:focus-within {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 6px;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+/* ----- Survols : balancement, inclinaison 3D, zoom ----- */
+
+.card:hover .sticker {
+  opacity: 1;
+  transform: scale(1) rotate(12deg);
+}
+
+.card:hover .shine {
+  transform: translateX(130%);
+}
+
+.card:hover {
+  box-shadow: 0 26px 40px -22px rgba(var(--shadow), 0.6);
+}
+
+.swing {
+  transform-origin: 50% 0;
+}
+
+.swing:hover {
+  transform: rotate(-2.5deg) translateY(-8px);
+}
+
+.tilt:hover {
+  transform: perspective(1000px) rotateY(-6deg) rotateX(3deg) translateY(-8px);
+  box-shadow: 18px 26px 40px -22px rgba(var(--shadow), 0.6);
+}
+
+.zoom:hover {
+  transform: rotate(0) translateY(-8px) scale(1.02);
+}
+
+.zoom:hover .photo img {
+  transform: scale(1.08);
+}
+
+@media (hover: none) {
+  .card:hover {
+    transform: rotate(var(--r));
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "siteTitle": "Kanto Andrianaivosoa, développeuse full stack",
+    "projectsTitle": "Projets · Kanto Andrianaivosoa",
+    "notFoundTitle": "Page introuvable · Kanto Andrianaivosoa",
+    "description": "Portfolio de Kanto Andrianaivosoa, développeuse full stack à Antananarivo : applications web et mobiles, outils de données et Power Platform."
+  },
+  "nav": {
+    "main": "Navigation principale",
+    "about": "À propos",
+    "projects": "Projets",
+    "experience": "Expérience",
+    "contact": "Contact",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "langLabel": "Langue",
+    "themeDark": "Passer en thème sombre",
+    "themeLight": "Passer en thème clair",
+    "skip": "Aller au contenu",
+    "home": "Accueil",
+    "backToTop": "Revenir en haut de la page"
+  },
+  "hero": {
+    "hello": "hello, bienvenue !",
+    "greeting": "Bonjour, je suis {{name}}",
+    "ctaProjects": "Découvrir mes projets",
+    "ctaContact": "Me contacter",
+    "available": "Ouverte aux opportunités",
+    "photoAlt": "Portrait de {{name}}",
+    "photoNote": "c’est moi !",
+    "ring": "ouverte aux opportunités · disponible · "
+  },
+  "about": {
+    "title": "À propos",
+    "note": "un peu de moi"
+  },
+  "skills": {
+    "title": "Ma boîte à outils",
+    "categories": {
+      "BACKEND": "Backend",
+      "FRONTEND": "Frontend",
+      "MOBILE": "Mobile",
+      "DATA_BI": "Données & BI",
+      "POWER_PLATFORM": "Power Platform",
+      "TOOLS_DESIGN": "Outils & design"
+    },
+    "note": "ce que j’utilise au quotidien",
+    "intro": "Les langages, frameworks et outils avec lesquels je construis, du backend jusqu’aux tableaux de bord."
+  },
+  "projects": {
+    "title": "Projets",
+    "note": "ce que j’ai construit",
+    "seeAll": "Voir tous les projets",
+    "see": "Voir le projet",
+    "seeAria": "Voir le projet {{title}}",
+    "featured": "Projet phare",
+    "count_one": "{{count}} projet",
+    "count_other": "{{count}} projets",
+    "filterLabel": "Filtrer les projets",
+    "filters": {
+      "ALL": "Tous",
+      "WEB": "Web",
+      "MOBILE": "Mobile",
+      "DATA": "Data & BI",
+      "POWER_PLATFORM": "Power Platform"
+    },
+    "pageNote": "tout ce que j’ai construit",
+    "pageIntro": "Applications web et mobiles, outils de données et solutions Power Platform, réalisés en stage, en équipe ou en cours.",
+    "empty": "Aucun projet dans cette catégorie pour l’instant.",
+    "showAll": "Afficher tous les projets",
+    "shotPending": "capture à venir",
+    "ctaNote": "un projet en tête ?",
+    "ctaTitle": "Construisons-le ensemble",
+    "ctaButton": "Me contacter"
+  },
+  "project": {
+    "back": "Retour aux projets",
+    "code": "Voir le code",
+    "demo": "Regarder la démo",
+    "facts": {
+      "role": "Rôle",
+      "period": "Période",
+      "context": "Contexte",
+      "status": "Statut"
+    },
+    "contextTitle": "Le contexte",
+    "contextNote": "le point de départ",
+    "featuresTitle": "Ce que fait l’application",
+    "archTitle": "Architecture et choix techniques",
+    "archNote": "sous le capot",
+    "challengesTitle": "Défis et solutions",
+    "challengesNote": "ce que j’ai appris",
+    "challengeN": "défi n°{{n}}",
+    "galleryTitle": "Galerie",
+    "galleryNote": "en images",
+    "previous": "Projet précédent",
+    "next": "Projet suivant",
+    "stack": "Technologies"
+  },
+  "experience": {
+    "title": "Expérience",
+    "note": "mon parcours",
+    "current": "en cours",
+    "present": "aujourd’hui",
+    "educationTitle": "Formation"
+  },
+  "contact": {
+    "note": "on travaille ensemble ?",
+    "title": "Écrivez-moi",
+    "intro": "Un stage, un poste ou un projet ? Je réponds avec plaisir.",
+    "name": "Nom",
+    "email": "Email",
+    "message": "Message",
+    "honeypot": "Ne pas remplir ce champ",
+    "send": "Envoyer le message",
+    "sending": "Envoi en cours…",
+    "sent": "Message envoyé. Je vous réponds dès que possible.",
+    "error": "L’envoi a échoué. Réessayez, ou écrivez-moi directement par email.",
+    "cv": "CV (PDF)",
+    "errors": {
+      "name": "Indiquez votre nom.",
+      "email": "Indiquez une adresse email valide.",
+      "message": "Écrivez un message d’au moins 10 caractères.",
+      "messageMax": "2 000 caractères maximum."
+    }
+  },
+  "footer": {
+    "madeIn": "Fait avec soin à Antananarivo",
+    "thanks": "merci d’être passé·e par ici !",
+    "navTitle": "Sur ce site",
+    "findMe": "Me trouver",
+    "email": "M’écrire un email"
+  },
+  "notFound": {
+    "note": "oups",
+    "title": "Cette page n’existe pas",
+    "text": "Le lien est peut-être ancien, ou le projet a été retiré.",
+    "back": "Retour à l’accueil",
+    "projects": "Voir les projets"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "apiDown": "Le contenu n’a pas pu être chargé. Le serveur se réveille peut-être : réessayez dans quelques secondes.",
+    "retry": "Réessayer"
+  },
+  "ribbon": {
+    "first": [
+      "applications web",
+      "apps mobiles",
+      "outils de données",
+      "Power Platform",
+      "Spring Boot",
+      "React",
+      "interfaces soignées"
+    ],
+    "second": [
+      "du schéma à l’interface",
+      "fait avec soin",
+      "curieuse",
+      "rigoureuse",
+      "toujours en train d’apprendre"
+    ]
+  }
+}

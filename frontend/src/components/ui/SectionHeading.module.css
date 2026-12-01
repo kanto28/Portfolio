@@ -1,0 +1,64 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.center {
+  align-items: center;
+  text-align: center;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  column-gap: 18px;
+  row-gap: 10px;
+}
+
+.center .row {
+  justify-content: center;
+}
+
+.title {
+  letter-spacing: -0.02em;
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  /* Marge pour ne pas couper les accents (À, É) ni les jambages (p, g) */
+  padding: 0.14em 0 0.1em;
+  margin: -0.14em 0 -0.1em;
+  vertical-align: bottom;
+}
+
+.rise {
+  display: inline-block;
+}
+
+.lg .title {
+  font-size: clamp(40px, 5vw, 64px);
+}
+
+.md .title {
+  font-size: clamp(32px, 3.8vw, 46px);
+}
+
+/* Le petit mot manuscrit penche, comme ajouté au stylo après coup */
+.note {
+  font-size: clamp(24px, 2.4vw, 30px);
+  color: var(--accent-text);
+  padding-bottom: 0.2em;
+  transform: rotate(-4deg);
+  transform-origin: left bottom;
+}
+
+.hero .note {
+  color: var(--script);
+}
+
+.squiggle {
+  margin-top: -2px;
+}

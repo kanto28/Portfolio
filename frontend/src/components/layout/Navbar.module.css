@@ -1,0 +1,229 @@
+/* Barre flottante, collée en haut au défilement */
+.wrap {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 14px var(--gutter) 0;
+}
+
+.bar {
+  position: relative;
+  max-width: var(--container);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 8px 10px 8px 22px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  transition:
+    background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+.scrolled .bar {
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  border-color: var(--line);
+  box-shadow: 0 12px 30px -22px rgba(var(--shadow), 0.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--text);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Soulignement qui se dessine au survol */
+.link {
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1.5px;
+  background-repeat: no-repeat;
+  background-position: 0 78%;
+  transition: background-size 0.3s var(--ease);
+}
+
+.link:hover,
+.link[aria-current='page'] {
+  color: var(--text);
+  background-size: 100% 1.5px;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+}
+
+.langBtn {
+  min-width: 44px;
+  height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.langBtn {
+  position: relative;
+}
+
+.langPill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+}
+
+.langText {
+  position: relative;
+}
+
+.langOn {
+  color: var(--btn-text);
+  font-weight: 600;
+}
+
+.iconBtn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+@keyframes spinIn {
+  from {
+    opacity: 0;
+    transform: rotate(-120deg) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.spinIn {
+  display: inline-flex;
+  animation: spinIn 0.45s var(--ease-pop) both;
+}
+
+.burger {
+  display: none;
+}
+
+/* ----- Téléphone : le menu se replie dans un bouton ----- */
+@media (max-width: 860px) {
+  .bar {
+    padding-left: 18px;
+  }
+
+  .burger {
+    display: inline-flex;
+  }
+
+  .links {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px;
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    box-shadow: 0 24px 40px -24px rgba(var(--shadow), 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.3s var(--ease),
+      visibility 0s linear 0.3s;
+  }
+
+  .links.open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.25s ease,
+      transform 0.3s var(--ease);
+  }
+
+  .link {
+    display: block;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 17px;
+    background-image: none;
+  }
+
+  .link:hover,
+  .link[aria-current='page'] {
+    background: var(--soft);
+  }
+}
+
+@media (max-width: 380px) {
+  .logo {
+    font-size: 22px;
+  }
+
+  .langBtn {
+    min-width: 38px;
+    padding: 0 6px;
+  }
+}

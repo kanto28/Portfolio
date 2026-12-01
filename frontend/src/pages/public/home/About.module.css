@@ -1,0 +1,274 @@
+.section {
+  padding-top: clamp(64px, 8vw, 104px);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 2fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.side {
+  position: sticky;
+  top: 120px;
+}
+
+/* Collage : la première carte est grande, les deux autres se rangent à côté */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.cardWrap {
+  position: relative;
+}
+
+.first {
+  grid-row: span 2;
+}
+
+.card {
+  height: 100%;
+  transition: transform 0.35s var(--ease);
+}
+
+.cardWrap:hover .card {
+  transform: rotate(0) translateY(-8px);
+}
+
+.cardInner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  color: var(--text);
+}
+
+.onPink {
+  color: var(--on-pink);
+}
+
+.first .cardInner {
+  justify-content: flex-end;
+  min-height: 100%;
+  padding: clamp(28px, 3.5vw, 44px);
+}
+
+.cardTitle {
+  font-size: 22px;
+}
+
+.first .cardTitle {
+  font-size: clamp(26px, 2.6vw, 34px);
+}
+
+.cardText {
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+.first .cardText {
+  font-size: clamp(17px, 1.5vw, 19px);
+  line-height: 1.6;
+}
+
+.cardHeart {
+  position: absolute;
+  left: -10px;
+  bottom: -12px;
+  opacity: 0;
+  transform: scale(0.4) rotate(-30deg);
+  transition:
+    opacity 0.3s ease,
+    transform 0.5s var(--ease-pop);
+  pointer-events: none;
+}
+
+.cardWrap:hover .cardHeart {
+  opacity: 1;
+  transform: scale(1) rotate(-12deg);
+}
+
+.cardStar {
+  position: absolute;
+  top: -14px;
+  right: -10px;
+}
+
+/* ----- Compétences : six petites cartes ----- */
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding-top: clamp(80px, 10vw, 128px);
+  padding-bottom: clamp(88px, 10vw, 136px);
+}
+
+.skillsHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 40px;
+}
+
+.skillsIntro {
+  max-width: 34em;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.toolGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toolWrap {
+  min-width: 0;
+}
+
+.tool {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 22px 22px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    border-color 0.3s ease;
+}
+
+.tool:hover {
+  transform: translateY(-6px) rotate(-0.6deg);
+  border-color: var(--pink);
+  box-shadow: 0 22px 36px -24px rgba(var(--shadow), 0.55);
+}
+
+/* Petit bout de scotch dans le coin, couleur différente d'une carte à l'autre */
+.toolTape {
+  position: absolute;
+  top: -10px;
+  right: 22px;
+  width: 54px;
+  height: 20px;
+  background: var(--tape);
+  transform: rotate(6deg);
+}
+
+.tone1 .toolTape {
+  background: color-mix(in srgb, var(--pink) 80%, transparent);
+  transform: rotate(-5deg);
+}
+
+.tone2 .toolTape {
+  background: color-mix(in srgb, var(--leaf) 70%, transparent);
+  transform: rotate(3deg);
+}
+
+.toolHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toolIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 13px;
+  background: var(--pink);
+  color: var(--on-pink);
+  transform: rotate(-4deg);
+  transition: transform 0.45s var(--ease-pop);
+}
+
+.tone1 .toolIcon {
+  background: var(--cream);
+  color: var(--text);
+}
+
+.tone2 .toolIcon {
+  background: var(--soft);
+  color: var(--primary);
+}
+
+.tool:hover .toolIcon {
+  transform: rotate(8deg) scale(1.1);
+}
+
+.toolName {
+  font-size: 20px;
+}
+
+.toolChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Étiquettes plus petites, roses au survol */
+.chip {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition:
+    transform 0.2s var(--ease),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.chip:hover {
+  transform: translateY(-2px) rotate(-2deg);
+  background: var(--pink);
+  color: var(--on-pink);
+}
+
+@media (max-width: 1000px) {
+  .toolGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .first {
+    grid-row: auto;
+  }
+
+  .toolGrid {
+    grid-template-columns: 1fr;
+  }
+}

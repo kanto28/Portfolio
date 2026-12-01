@@ -1,0 +1,90 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  background: #5f7050;
+  overflow: hidden;
+}
+
+.card {
+  position: relative;
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 40px 34px 30px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.45);
+  transform: rotate(-0.6deg);
+}
+
+.bow {
+  position: absolute;
+  top: -30px;
+  left: -22px;
+  transform: rotate(-14deg);
+}
+
+.star {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.note {
+  font-size: 26px;
+  color: var(--accent-text);
+}
+
+.title {
+  font-size: 36px;
+}
+
+.error {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: #f9e1e3;
+  color: #8f3239;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.submit {
+  width: 100%;
+  min-height: 50px;
+}
+
+.demo {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: #f1e8d8;
+  color: #6b4f2a;
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.back {
+  align-self: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.flower {
+  position: absolute;
+  right: 8%;
+  bottom: -10px;
+}
+
+.cat {
+  right: 40px;
+}

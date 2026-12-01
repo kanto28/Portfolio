@@ -1,0 +1,42 @@
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.skeleton {
+  display: block;
+  background: var(--soft);
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--line);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.error p {
+  flex: 1 1 260px;
+}
+
+.retry {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--text);
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
