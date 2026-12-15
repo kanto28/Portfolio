@@ -15,7 +15,7 @@ import type {
 } from '../../types';
 import { SKILL_CATEGORIES } from '../../types';
 
-const STORAGE_KEY = 'portfolio-demo-db-v1';
+const STORAGE_KEY = 'portfolio-demo-db-v16';
 
 export const DEMO_EMAIL = 'kantoandrianaivosoa28@gmail.com';
 export const DEMO_PASSWORD = 'demo1234';

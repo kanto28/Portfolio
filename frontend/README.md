@@ -1,6 +1,6 @@
-# Portfolio de Kanto Andrianaivosoa · frontend
+# Kanto Andrianaivosoa · Little Digital Universe (V16.5)
 
-Site public (accueil, projets, détail d’un projet) et espace admin, en React + TypeScript + Vite.
+**Frontend React + TypeScript.** Direction artistique soft girly, mascotte Mochi en SVG 2D, curseur patte de chat et portfolio orienté réalisations professionnelles.
 
 ## Lancer le projet
 
@@ -67,28 +67,21 @@ src/
 - **Thème** : un script dans `index.html` applique le thème avant l’affichage, donc pas de flash au chargement.
 - **Déploiement Vercel** : `vercel.json` renvoie toutes les adresses vers `index.html` (routes React).
 
+## Fonctionnalités validées
+
+- Accueil avec nom complet et mascotte Mochi 2D, animations légères.
+- Curseur en patte de chat sur ordinateur, désactivé sur mobile et en mode réduction des animations.
+- Galerie horizontale contrôlable (flèches, tactile, défilement natif), quatre projets phares.
+- Catalogue de neuf projets avec filtres, pages détaillées et visuels conceptuels sans captures confidentielles.
+- Sections « À propos », « Mon univers », « Atelier » et « Parcours » compactes.
+- FR/EN, thèmes rose clair et prune foncé ; espace admin de démonstration conservé.
+
+## Limites avant production
+
+Le dépôt contient le frontend et un adaptateur de données pour une future API, mais **aucun backend Spring Boot/JWT/PostgreSQL n’est implémenté ici**. Sans `VITE_API_URL`, l’administration utilise une session et des données de démo en localStorage. **Ne pas présenter cette authentification comme sécurisée ni publier de contenus sensibles.**
+
+Pour la mise en ligne d’un admin réel, développer et tester l’API Spring Boot, la gestion des accès, la persistance PostgreSQL, les uploads sécurisés et le traitement du formulaire de contact.
+
 ## Animations
 
-| Où | Effet |
-| --- | --- |
-| Partout | Barre de progression rose en haut, transition douce entre les pages, étoile « retour en haut » |
-| Boutons | Suivent légèrement la souris ; petite explosion d’étincelles et de cœurs au clic |
-| Thème | Le nouveau thème s’ouvre en cercle depuis le bouton (View Transitions API, sinon bascule simple) |
-| Langue, filtres | La pastille active glisse d’un choix à l’autre |
-| Hero | Titre lettre par lettre, photo qui s’incline vers la souris, traînée d’étincelles, badge rond qui tourne, décorations qui flottent |
-| Sous le hero | Deux rubans croisés qui défilent (arrêt au survol) |
-| Titres de section | Le titre monte derrière un masque, le petit mot manuscrit s’écrit de gauche à droite |
-| Compétences | Les étiquettes apparaissent une à une |
-| Projets phares | Léger effet de profondeur au défilement |
-| Contact | Pluie de cœurs et d’étincelles quand le message est envoyé |
-
-Les effets « cute » sont dans `src/lib/fx.ts`. Tout est coupé si le système demande moins de mouvement (`prefers-reduced-motion`).
-
-## Touches de chats et curseur
-
-- **Curseur** : un petit cœur, qui devient une patte de chat sur les liens et boutons. Seulement sur le site public et avec une souris (`theme.css`, classe `cute-cursor`).
-- **Chats** (`src/components/decor/Cats.tsx`, dessinés à la main) :
-  - un chat passe la tête au-dessus du bloc contact et de la carte de connexion admin ; ses yeux suivent la souris et clignent ;
-  - des traces de pattes mènent jusqu’à lui ;
-  - une tête de chat fait partie des autocollants des polaroids ;
-  - un chat dort en boule sur la page 404.
+Les animations de la page publique sont définies dans `src/pages/public/v16/V16.css` et respectent `prefers-reduced-motion`. Les anciens composants restent dans le dépôt pour faciliter la migration de l’interface admin.
